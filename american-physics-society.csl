@@ -1,9 +1,9 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-US">
   <info>
-    <title>American Physical Society (with DOI)</title>
-    <title-short>APS-DOI</title-short>
-    <id>http://www.zotero.org/styles/american-physics-society-with-doi</id>
+    <title>American Physical Society (DOI or URL fallback)</title>
+    <title-short>APS-DOI-URL</title-short>
+    <id>http://www.zotero.org/styles/american-physics-society-doi-fallback</id>
     <link href="http://www.zotero.org/styles/american-physics-society" rel="self"/>
     <link href="http://www.zotero.org/styles/american-institute-of-physics" rel="template"/>
     <link href="https://journals.aps.org/prl/authors#techformat" rel="documentation"/>
@@ -13,16 +13,20 @@
     </author>
     <category citation-format="numeric"/>
     <category field="physics"/>
-    <summary>APS style modified to include DOI links for all entry types.</summary>
-    <updated>2026-04-29T21:00:00+00:00</updated>
+    <summary>APS style modified to prioritize DOI, falling back to URL if DOI is missing.</summary>
+    <updated>2026-05-04T13:20:00+00:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
 
-  <macro name="doi-link">
+  <!-- Macro hasil modifikasi: Cek DOI dulu, kalau tidak ada pakai URL -->
+  <macro name="doi-url-link">
     <choose>
       <if variable="DOI">
         <text variable="DOI" prefix="https://doi.org/"/>
       </if>
+      <else-if variable="URL">
+        <text variable="URL"/>
+      </else-if>
     </choose>
   </macro>
 
@@ -211,7 +215,8 @@
           </group>
         </else>
       </choose>
-      <text macro="doi-link" prefix=", "/>
+      <!-- Memanggil macro fallback DOI/URL -->
+      <text macro="doi-url-link" prefix=", "/>
     </layout>
   </bibliography>
 </style>
